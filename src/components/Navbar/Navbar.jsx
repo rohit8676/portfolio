@@ -19,7 +19,6 @@ export const Navbar = ({ activeSection }) => {
     { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
-    { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' }
   ];
 

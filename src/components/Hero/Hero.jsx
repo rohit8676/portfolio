@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ArrowRight,
   Send,
   Download,
   Copy,
@@ -24,18 +23,17 @@ import './Hero.css';
 const ROLES = [
   'Software Developer',
   'Full-Stack Web Engineer',
-  'Java & Spring Boot Specialist',
+  'C# & .NET Specialist',
   'React & Next.js Builder',
   'Database & REST API Architect'
 ];
 
 const EXECUTION_OUTPUTS = {
-  java: [
-    { type: 'info', text: '  .   ____          _            __ _ _' },
-    { type: 'info', text: ' /\\\\ / ___ \'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\' },
-    { type: 'info', text: ' [Spring] :: Spring Boot :: (v3.2.0)' },
-    { type: 'log', text: '[INFO] REST controller initialized on port 8080' },
-    { type: 'success', text: '[HTTP GET] /api/v1/developer/profile -> 200 OK (11ms)' },
+  csharp: [
+    { type: 'info', text: 'info: Microsoft.Hosting.Lifetime[14]' },
+    { type: 'info', text: '      Now listening on: http://localhost:5000' },
+    { type: 'log', text: '[INFO] ASP.NET Core Web API initialized (.NET 8.0)' },
+    { type: 'success', text: '[HTTP GET] /api/v1/developer/profile -> 200 OK (9ms)' },
     {
       type: 'json',
       text: JSON.stringify(
@@ -43,7 +41,7 @@ const EXECUTION_OUTPUTS = {
           developer: "Rohit Kumar",
           role: "Software Developer",
           location: "Delhi, India",
-          stack: ["React", "Next.js", "Java", "Spring Boot", "MySQL", "C#"],
+          stack: ["React", "Next.js", "C#", ".NET", "MySQL"],
           status: "Ready to Build & Scale"
         },
         null,
@@ -55,7 +53,7 @@ const EXECUTION_OUTPUTS = {
     { type: 'info', text: '[VITE v5.4.2] ready in 142 ms' },
     { type: 'log', text: '➜ Local: http://localhost:3000/' },
     { type: 'success', text: '✓ <DeveloperDashboard engineer="Rohit Kumar" /> mounted' },
-    { type: 'log', text: '✓ Dynamic stack synchronized: React, Next.js, Spring Boot, MySQL' },
+    { type: 'log', text: '✓ Dynamic stack synchronized: React, Next.js, C#, .NET, MySQL' },
     { type: 'success', text: '✓ Zero layout shifts • 60 FPS interactive rendering' }
   ],
   sql: [
@@ -67,14 +65,14 @@ const EXECUTION_OUTPUTS = {
       text: `+---------------+-----------------------------+------------------------------------+
 | name          | specialization              | core_technologies                  |
 +---------------+-----------------------------+------------------------------------+
-| Rohit Kumar   | Full-Stack & Backend System | React, Java, Spring Boot, MySQL, C#|
+| Rohit Kumar   | Full-Stack & Backend System | React, Next.js, C#, .NET, MySQL    |
 +---------------+-----------------------------+------------------------------------+`
     }
   ]
 };
 
 export const Hero = ({ onOpenResume }) => {
-  const [activeTab, setActiveTab] = useState('java');
+  const [activeTab, setActiveTab] = useState('csharp');
   const [copied, setCopied] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState('');
@@ -186,16 +184,8 @@ export const Hero = ({ onOpenResume }) => {
           {/* Action Buttons */}
           <div className="hero-cta-group animate-fade-in">
             <button
-              onClick={() => scrollToSection('projects')}
-              className="btn btn-primary btn-lg hero-btn"
-            >
-              <span>View My Work</span>
-              <ArrowRight size={18} />
-            </button>
-
-            <button
               onClick={() => scrollToSection('contact')}
-              className="btn btn-secondary btn-lg hero-btn"
+              className="btn btn-primary btn-lg hero-btn"
             >
               <span>Let's Connect</span>
               <Send size={16} />
@@ -228,12 +218,12 @@ export const Hero = ({ onOpenResume }) => {
                 <button
                   type="button"
                   onClick={() => {
-                    setActiveTab('java');
+                    setActiveTab('csharp');
                   }}
-                  className={`ide-tab ${activeTab === 'java' ? 'active' : ''}`}
+                  className={`ide-tab ${activeTab === 'csharp' ? 'active' : ''}`}
                 >
-                  <span className="tab-tech-icon">☕</span>
-                  <span className="tab-file-title">Controller.java</span>
+                  <span className="tab-tech-icon">🔷</span>
+                  <span className="tab-file-title">Controller.cs</span>
                 </button>
 
                 <button
@@ -372,7 +362,7 @@ export const Hero = ({ onOpenResume }) => {
                   </button>
                 )}
                 <span className="ide-live-indicator" />
-                <span>JDK 17 • React 18 • MySQL 8.0</span>
+                <span>.NET 8 • React 18 • MySQL 8.0</span>
               </div>
 
               <div className="ide-footer-right">
@@ -393,7 +383,7 @@ function renderSyntaxTokens(line) {
   if (!line.trim()) return <span>&nbsp;</span>;
 
   const tokens = line.split(
-    /(\b(?:public|class|private|final|return|import|from|const|let|var|function|SELECT|FROM|JOIN|WHERE|GROUP BY|ORDER BY|new|package|interface|extends|implements|export|default|null|true|false)\b|@[A-Za-z0-9_]+|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\/.+|--.+|[{}()[\];.,=><+\-*\/!])/g
+    /(\b(?:public|class|private|readonly|final|var|return|import|from|const|let|var|function|SELECT|FROM|JOIN|WHERE|GROUP BY|ORDER BY|new|package|namespace|using|interface|extends|implements|export|default|null|true|false)\b|@[A-Za-z0-9_]+|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\/.+|--.+|[{}()[\];.,=><+\-*\/!])/g
   );
 
   return tokens.map((token, i) => {
@@ -420,7 +410,7 @@ function renderSyntaxTokens(line) {
       );
     }
     if (
-      /^(public|class|private|final|return|import|from|const|let|var|function|SELECT|FROM|JOIN|WHERE|GROUP BY|ORDER BY|new|package|interface|extends|implements|export|default)$/.test(
+      /^(public|class|private|readonly|final|var|return|import|from|const|let|function|SELECT|FROM|JOIN|WHERE|GROUP BY|ORDER BY|new|package|namespace|using|interface|extends|implements|export|default)$/.test(
         token
       )
     ) {

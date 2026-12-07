@@ -71,7 +71,7 @@ export const ResumeModal = ({ isOpen, onClose }) => {
               </div>
               <div className="resume-skill-col">
                 <span className="resume-skill-label">Backend:</span>
-                <span className="resume-skill-val">Java, Spring Boot, .NET, Node.js, C#, REST APIs</span>
+                <span className="resume-skill-val">C#, .NET, REST APIs</span>
               </div>
               <div className="resume-skill-col">
                 <span className="resume-skill-label">Databases:</span>

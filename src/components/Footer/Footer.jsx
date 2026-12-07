@@ -16,7 +16,6 @@ export const Footer = () => {
     { href: '#hero', label: 'Home' },
     { href: '#about', label: 'About' },
     { href: '#skills', label: 'Skills' },
-    { href: '#projects', label: 'Projects' },
     { href: '#contact', label: 'Contact' }
   ];
 
@@ -106,9 +105,8 @@ export const Footer = () => {
               <span className="footer-pill">React</span>
               <span className="footer-pill">Next.js</span>
               <span className="footer-pill">JavaScript</span>
-              <span className="footer-pill">Java</span>
-              <span className="footer-pill">Spring Boot</span>
               <span className="footer-pill">C#</span>
+              <span className="footer-pill">.NET</span>
               <span className="footer-pill">SQL</span>
               <span className="footer-pill">MySQL</span>
             </div>

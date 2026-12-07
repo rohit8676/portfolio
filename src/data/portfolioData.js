@@ -13,7 +13,7 @@ export const PERSONAL_INFO = {
   about: {
     lead: "Rohit Kumar is a Software Developer passionate about building reliable, scalable, and user-friendly software solutions.",
     paragraphs: [
-      "He works across frontend and backend development, with experience in JavaScript, Java, SQL, C#, React, Next.js, Spring Boot, and MySQL. He enjoys transforming business requirements into practical digital solutions, developing responsive web applications, designing REST APIs, working with databases, and creating clean and maintainable software.",
+      "He works across frontend and backend development, with experience in JavaScript, C#, .NET, SQL, React, Next.js, and MySQL. He enjoys transforming business requirements into practical digital solutions, developing responsive web applications, designing REST APIs, working with databases, and creating clean and maintainable software.",
       "His technical interests span full-stack web development, backend engineering, database-driven applications, and modern software architecture."
     ],
     highlights: [
@@ -23,7 +23,7 @@ export const PERSONAL_INFO = {
       },
       {
         title: "Backend & RESTful APIs",
-        desc: "Architecting structured APIs and business logic using Java, Spring Boot, and C#."
+        desc: "Architecting structured APIs and business logic using C# and .NET."
       },
       {
         title: "Database Architecture",
@@ -115,36 +115,6 @@ export const SKILLS_DATA = {
       description: "Building scalable services, RESTful APIs, and robust server-side application logic.",
       skills: [
         {
-          id: "java",
-          name: "Java",
-          category: "backend",
-          highlight: "OOP, Core Java & Data Structures",
-          iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-          badge: "Language",
-          brandColor: "#EA2D2E",
-          tags: ["OOP", "JVM", "Multithreading"]
-        },
-        {
-          id: "springboot",
-          name: "Spring Boot",
-          category: "backend",
-          highlight: "REST APIs & Microservices",
-          iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
-          badge: "Framework",
-          brandColor: "#6DB33F",
-          tags: ["Spring MVC", "REST APIs", "IoC"]
-        },
-        {
-          id: "nodejs",
-          name: "Node.js",
-          category: "backend",
-          highlight: "Server-side Runtime & Async APIs",
-          iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-          badge: "Runtime",
-          brandColor: "#5FA04E",
-          tags: ["Express", "Async I/O", "REST APIs"]
-        },
-        {
           id: "dotnet",
           name: ".NET",
           category: "backend",
@@ -200,7 +170,7 @@ export const SKILLS_DATA = {
           id: "androidstudio",
           name: "Android Studio",
           category: "tools",
-          highlight: "Android App Dev, Kotlin/Java & Gradle",
+          highlight: "Android App Dev, Kotlin & Gradle",
           iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg",
           badge: "IDE / Mobile",
           brandColor: "#3DDC84",
@@ -275,30 +245,33 @@ export const EDUCATION_DATA = {
 };
 
 export const CODE_SNIPPETS = {
-  java: {
-    language: "Java",
-    filename: "SoftwareDeveloperController.java",
-    code: `@RestController
-@RequestMapping("/api/v1/developer")
-public class SoftwareDeveloperController {
+  csharp: {
+    language: "C#",
+    filename: "SoftwareDeveloperController.cs",
+    code: `[ApiController]
+[Route("api/v1/developer")]
+public class SoftwareDeveloperController : ControllerBase
+{
+    private readonly IDeveloperService _service;
 
-    private final DeveloperService service;
-
-    public SoftwareDeveloperController(DeveloperService service) {
-        this.service = service;
+    public SoftwareDeveloperController(IDeveloperService service)
+    {
+        _service = service;
     }
 
-    @GetMapping("/profile")
-    public ResponseEntity<DeveloperProfile> getProfile() {
-        DeveloperProfile profile = DeveloperProfile.builder()
-            .name("Rohit Kumar")
-            .title("Software Developer")
-            .location("Delhi, India")
-            .skills(List.of("React", "Java", "Spring Boot", "MySQL", "C#"))
-            .status("Ready for Impact")
-            .build();
+    [HttpGet("profile")]
+    public ActionResult<DeveloperProfile> GetProfile()
+    {
+        var profile = new DeveloperProfile
+        {
+            Name = "Rohit Kumar",
+            Title = "Software Developer",
+            Location = "Delhi, India",
+            Skills = new[] { "React", "Next.js", "C#", ".NET", "MySQL" },
+            Status = "Ready for Impact"
+        };
 
-        return ResponseEntity.ok(profile);
+        return Ok(profile);
     }
 }`
   },
@@ -309,7 +282,7 @@ public class SoftwareDeveloperController {
 
 export const DeveloperDashboard = ({ engineer = "Rohit Kumar" }) => {
   const [activeStack] = useState([
-    'React', 'Next.js', 'Spring Boot', 'MySQL'
+    'React', 'Next.js', 'C#', '.NET', 'MySQL'
   ]);
 
   return (
